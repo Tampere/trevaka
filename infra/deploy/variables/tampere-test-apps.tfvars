@@ -30,6 +30,7 @@ fee_decision_days_in_advance                  = 123
 voucher_value_decision_days_in_advance        = 123
 varda_integration_api_url                     = "http://localhost"
 vtj_enabled                                   = true
+vtj_dvv_mode                                  = "COMPARE"
 vtj_xroad_client_membercode                   = "0211675-2"
 email_allowlist                               = "^(.+)@tampere.fi$"
 email_name                                    = "Tampereen varhaiskasvatus"

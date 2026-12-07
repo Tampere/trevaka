@@ -27,6 +27,7 @@ fee_decision_days_in_advance                  = 123
 voucher_value_decision_days_in_advance        = 123
 varda_integration_api_url                     = "http://localhost"
 vtj_enabled                                   = true
+vtj_dvv_mode                                  = "COMPARE"
 vtj_xroad_client_membercode                   = "0132947-3"
 email_allowlist                               = "^(.+)@hameenkyro.fi$"
 email_name                                    = "Hämeenkyrön varhaiskasvatus"

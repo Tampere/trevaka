@@ -29,6 +29,7 @@ voucher_value_decision_days_in_advance = 123
 varda_integration_api_url              = "https://backend.prod.varda.opintopolku.fi/api"
 evaka_integration_varda_start_date     = "2024-05-01"
 vtj_enabled                            = true
+vtj_dvv_mode                           = "COMPARE"
 vtj_xroad_client_membercode            = "0158221-7"
 email_name                             = "Ylöjärven varhaiskasvatus"
 dvv_mutp_update_enabled                = true
