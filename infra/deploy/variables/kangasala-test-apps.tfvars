@@ -23,6 +23,7 @@ fee_decision_days_in_advance                  = 123
 voucher_value_decision_days_in_advance        = 123
 varda_integration_api_url                     = "http://localhost"
 vtj_enabled                                   = true
+vtj_dvv_mode                                  = "COMPARE"
 vtj_xroad_client_membercode                   = "1923299-5"
 email_allowlist                               = "^(.+)@kangasala.fi$"
 email_name                                    = "Kangasalan varhaiskasvatus"

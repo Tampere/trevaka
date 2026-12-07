@@ -233,6 +233,7 @@ module "app_service" {
     EVAKA_INTEGRATION_KOSKI_ENABLED              = var.evaka_integration_koski_enabled
     EVAKA_INTEGRATION_SFI_ENABLED                = var.evaka_integration_sfi_enabled
     EVAKA_INTEGRATION_VTJ_ENABLED                = var.vtj_enabled
+    EVAKA_INTEGRATION_VTJ_DVV_MODE               = var.vtj_dvv_mode
     EVAKA_INTEGRATION_ARCHIVAL_ENABLED           = var.archival_enabled
     EVAKA_ASYNC_JOB_RUNNER_DISABLE_RUNNER        = var.evaka_async_job_runner_disable_runner
     EVAKA_FRONTEND_BASE_URL_FI                   = local.frontend_url
@@ -503,6 +504,11 @@ variable "evaka_integration_varda_end_date" {
 variable "vtj_enabled" {
   type    = bool
   default = false
+}
+
+variable "vtj_dvv_mode" {
+  type    = string
+  default = "OFF"
 }
 
 variable "evaka_async_job_runner_disable_runner" {
