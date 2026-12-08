@@ -8,13 +8,19 @@
 set -xueo pipefail
 
 ENVIRONMENT="$1"
+MUNICIPALITY="${ENVIRONMENT%-*}"      # tampere-test -> tampere
 ENVIRONMENT_TAG="${ENVIRONMENT##*-}"  # tampere-test -> test
 shift
 
 AWS_PROFILE="trevaka-${ENVIRONMENT_TAG}" # tampere-test -> trevaka-test
 export AWS_PROFILE
 
-TERRAFORM_BUCKET="trevaka-${ENVIRONMENT_TAG}-terraform"
+if [ "$MUNICIPALITY" = "tampere" ]; then
+  PROJECT="trevaka"
+else
+  PROJECT="${MUNICIPALITY}-evaka"
+fi
+TERRAFORM_BUCKET="${PROJECT}-${ENVIRONMENT_TAG}-terraform"
 
 SUBCOMMAND="$1"
 shift
