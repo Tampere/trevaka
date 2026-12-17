@@ -76,10 +76,10 @@ module "app_service" {
     # VardaEnv
     EVAKA_INTEGRATION_VARDA_BASIC_AUTH = "${local.param_prefix}/service/varda/basic-auth"
 
-    # DvvModificationsEnv
-    EVAKA_INTEGRATION_DVV_MODIFICATIONS_URL      = "${local.param_prefix}/service/dvv-modifications/url/frends"
-    EVAKA_INTEGRATION_DVV_MODIFICATIONS_USER_ID  = "${local.param_prefix}/service/dvv-modifications/userid"
-    EVAKA_INTEGRATION_DVV_MODIFICATIONS_PASSWORD = "${local.param_prefix}/service/dvv-modifications/password"
+    # MutpaEnv
+    EVAKA_INTEGRATION_MUTPA_URL      = "${local.param_prefix}/service/dvv-modifications/url/frends"
+    EVAKA_INTEGRATION_MUTPA_USER_ID  = "${local.param_prefix}/service/dvv-modifications/userid"
+    EVAKA_INTEGRATION_MUTPA_PASSWORD = "${local.param_prefix}/service/dvv-modifications/password"
 
     # VtjEnv
     EVAKA_INTEGRATION_VTJ_USERNAME = "${local.param_prefix}/service/vtj/username"
@@ -277,8 +277,8 @@ module "app_service" {
     EVAKA_INTEGRATION_VARDA_START_DATE    = var.evaka_integration_varda_start_date
     EVAKA_INTEGRATION_VARDA_END_DATE      = var.evaka_integration_varda_end_date
 
-    # DvvModificationsEnv
-    EVAKA_INTEGRATION_DVV_MODIFICATIONS_XROAD_CLIENT_ID = "${local.xroad_instance}/MUN/${var.vtj_xroad_client_membercode}/${var.environment != "prod" ? "test-" : ""}vtjmutpa-${var.municipality}-evaka-client"
+    # MutpaEnv
+    EVAKA_INTEGRATION_MUTPA_XROAD_CLIENT_ID = "${local.xroad_instance}/MUN/${var.vtj_xroad_client_membercode}/${var.environment != "prod" ? "test-" : ""}vtjmutpa-${var.municipality}-evaka-client"
 
     # VtjXroadClientEnv
     EVAKA_INTEGRATION_VTJ_XROAD_CLIENT_INSTANCE       = local.xroad_instance
@@ -315,14 +315,14 @@ module "app_service" {
 
     # ScheduledJobsEnv
     EVAKA_JOB_CANCEL_OUTDATED_TRANSFER_APPLICATIONS_ENABLED      = var.evaka_job_cancel_outdated_transfer_applications_enabled
-    EVAKA_JOB_DVV_UPDATE_ENABLED                                 = var.dvv_mutp_update_enabled
-    EVAKA_JOB_DVV_UPDATE_CRON                                    = var.dvv_mutp_update_cron
     EVAKA_JOB_END_OF_DAY_ATTENDANCE_UPKEEP_ENABLED               = var.evaka_job_end_of_day_attendance_upkeep_enabled
     EVAKA_JOB_END_OF_DAY_STAFF_ATTENDANCE_UPKEEP_ENABLED         = var.evaka_job_end_of_day_staff_attendance_upkeep_enabled
     EVAKA_JOB_END_OF_DAY_RESERVATION_UPKEEP_ENABLED              = var.evaka_job_end_of_day_reservation_upkeep_enabled
     EVAKA_JOB_FREEZE_VOUCHER_VALUE_REPORTS_ENABLED               = var.evaka_job_freeze_voucher_value_reports_enabled
     EVAKA_JOB_FREEZE_VOUCHER_VALUE_REPORTS_CRON                  = var.evaka_job_freeze_voucher_value_reports_cron
     EVAKA_JOB_KOSKI_UPDATE_ENABLED                               = var.evaka_integration_koski_enabled
+    EVAKA_JOB_MUTPA_UPDATE_ENABLED                               = var.dvv_mutp_update_enabled
+    EVAKA_JOB_MUTPA_UPDATE_CRON                                  = var.dvv_mutp_update_cron
     EVAKA_JOB_REMOVE_OLD_ASYNC_JOBS_ENABLED                      = var.evaka_job_remove_old_async_jobs_enabled
     EVAKA_JOB_REMOVE_OLD_DAYCARE_DAILY_NOTES_ENABLED             = var.evaka_job_remove_old_daycare_daily_notes_enabled
     EVAKA_JOB_REMOVE_OLD_DRAFT_APPLICATIONS_ENABLED              = var.evaka_job_remove_old_draft_applications_enabled
