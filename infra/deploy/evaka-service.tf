@@ -336,11 +336,19 @@ module "app_service" {
     EVAKA_JOB_INACTIVE_PEOPLE_CLEANUP_ENABLED                    = var.evaka_job_inactive_people_cleanup_enabled
     EVAKA_JOB_INACTIVE_EMPLOYEES_ROLE_RESET_ENABLED              = var.evaka_job_inactive_employees_role_reset_enabled
     EVAKA_JOB_SEND_MISSING_RESERVATION_REMINDERS_ENABLED         = var.evaka_job_send_missing_reservation_reminders_enabled
-    EVAKA_JOB_SEND_MISSING_RESERVATION_REMINDERS_CRON            = var.evaka_job_send_missing_reservation_reminders_cron
     EVAKA_JOB_SEND_MISSING_HOLIDAY_RESERVATION_REMINDERS_ENABLED = true
     EVAKA_JOB_SEND_OUTDATED_INCOME_NOTIFICATIONS_ENABLED         = var.evaka_job_send_outdated_income_notifications_enabled
     EVAKA_JOB_SEND_NEW_CUSTOMER_INCOME_NOTIFICATION_ENABLED      = true
     EVAKA_JOB_GET_SFI_EVENTS_ENABLED                             = var.evaka_integration_sfi_enabled
+
+    EVAKA_JOB_COMPLETE_CHILD_DOCUMENTS_WITH_EXPIRED_TEMPLATE_CRON = "0 ${local.mass_email_job_minute} 0 * * *"
+    EVAKA_JOB_SEND_PENDING_DECISION_REMINDER_EMAILS_CRON          = "0 ${local.mass_email_job_minute} 0 * * *"
+    EVAKA_JOB_SEND_MISSING_RESERVATION_REMINDERS_CRON             = local.missing_reservation_reminders_cron
+    EVAKA_JOB_SEND_OUTDATED_INCOME_NOTIFICATIONS_CRON             = "0 ${local.mass_email_job_minute} 7 * * *"
+    EVAKA_JOB_SEND_NEW_CUSTOMER_INCOME_NOTIFICATION_CRON          = "0 ${local.mass_email_job_minute} 7 * * *"
+    EVAKA_JOB_SEND_MISSING_HOLIDAY_RESERVATION_REMINDERS_CRON     = "0 ${local.mass_email_job_minute} 17 * * *"
+    EVAKA_JOB_SEND_CALENDAR_EVENT_DIGESTS_CRON                    = "0 ${local.mass_email_job_minute} 18 * * *"
+    EVAKA_JOB_SCHEDULE_DISCUSSION_TIME_RESERVATION_REMINDERS_CRON = "0 ${local.mass_email_job_minute} 19 * * *"
 
     EVAKA_JOB_END_ACTIVE_DAYCARE_ASSISTANCE_DECISIONS_ENABLED                = var.evaka_job_end_active_daycare_assistance_decisions_enabled
     EVAKA_JOB_END_ACTIVE_PRESCHOOL_ASSISTANCE_DECISIONS_ENABLED              = var.evaka_job_end_active_preschool_assistance_decisions_enabled
@@ -696,12 +704,6 @@ variable "evaka_job_send_missing_reservation_reminders_enabled" {
   default = false
 }
 
-variable "evaka_job_send_missing_reservation_reminders_cron" {
-  description = "Spring-style cron-expression. Service default = '0 0 18 * * 0' -> Sunday 18:00"
-  type        = string
-  default     = null
-}
-
 variable "evaka_job_send_outdated_income_notifications_enabled" {
   type    = bool
   default = false
@@ -915,6 +917,30 @@ locals {
   service_version = var.service_version != "" ? var.service_version : var.apps_version
   jamix_enabled   = var.jamix_orders_enabled || var.jamix_diets_enabled
   xroad_instance  = var.environment == "prod" ? "FI" : "FI-TEST"
+
+  # All municipalities send email through one SES account, which allows 15 emails per second in
+  # total. The scheduled jobs that email many guardians at once start at this minute of the hour,
+  # so that the municipalities do not send at the same time.
+  mass_email_job_minute = {
+    tampere    = 0
+    vesilahti  = 5
+    hameenkyro = 10
+    nokia      = 15
+    ylojarvi   = 20
+    pirkkala   = 25
+    kangasala  = 30
+    lempaala   = 35
+    orivesi    = 40
+  }[var.municipality]
+
+  missing_reservation_reminders_cron = lookup(
+    {
+      tampere  = "0 ${local.mass_email_job_minute} 18 * * 0"
+      lempaala = "0 ${local.mass_email_job_minute} 9 * * 4"
+    },
+    var.municipality,
+    "0 ${local.mass_email_job_minute} 9 * * 0",
+  )
 }
 
 output "service_version" {

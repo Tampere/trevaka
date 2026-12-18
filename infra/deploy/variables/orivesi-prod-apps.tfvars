@@ -43,7 +43,6 @@ send_pending_decision_reminder_emails_enabled           = true
 evaka_job_inactive_people_cleanup_enabled               = false
 evaka_job_inactive_employees_role_reset_enabled         = true
 evaka_job_send_missing_reservation_reminders_enabled    = true
-evaka_job_send_missing_reservation_reminders_cron       = "0 40 9 * * 0"
 evaka_job_send_outdated_income_notifications_enabled    = true
 
 # service: koski
