@@ -337,7 +337,7 @@ module "app_service" {
     EVAKA_JOB_INACTIVE_EMPLOYEES_ROLE_RESET_ENABLED              = var.evaka_job_inactive_employees_role_reset_enabled
     EVAKA_JOB_SEND_MISSING_RESERVATION_REMINDERS_ENABLED         = var.evaka_job_send_missing_reservation_reminders_enabled
     EVAKA_JOB_SEND_MISSING_RESERVATION_REMINDERS_CRON            = var.evaka_job_send_missing_reservation_reminders_cron
-    EVAKA_JOB_SEND_MISSING_HOLIDAY_RESERVATION_REMINDERS_ENABLED = var.evaka_job_send_missing_holiday_reservation_reminders_enabled
+    EVAKA_JOB_SEND_MISSING_HOLIDAY_RESERVATION_REMINDERS_ENABLED = true
     EVAKA_JOB_SEND_OUTDATED_INCOME_NOTIFICATIONS_ENABLED         = var.evaka_job_send_outdated_income_notifications_enabled
     EVAKA_JOB_SEND_NEW_CUSTOMER_INCOME_NOTIFICATION_ENABLED      = true
     EVAKA_JOB_GET_SFI_EVENTS_ENABLED                             = var.evaka_integration_sfi_enabled
@@ -700,11 +700,6 @@ variable "evaka_job_send_missing_reservation_reminders_cron" {
   description = "Spring-style cron-expression. Service default = '0 0 18 * * 0' -> Sunday 18:00"
   type        = string
   default     = null
-}
-
-variable "evaka_job_send_missing_holiday_reservation_reminders_enabled" {
-  type    = bool
-  default = false
 }
 
 variable "evaka_job_send_outdated_income_notifications_enabled" {
